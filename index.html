@@ -17,15 +17,18 @@
       <div class="search-box">
         <input type="text" id="searchInput" placeholder="예: 피카츄, fire, dragon, 25...">
         <button id="searchBtn">검색</button>
-        <button id="favBtn" class="fav-btn" title="즐겨찾기 보기">
-          <span class="fav-btn-star">&#9733;</span>
-          <span id="favCount" class="fav-count hidden">0</span>
-        </button>
-        <button id="quizBtn" class="quiz-btn" title="포켓몬 퀴즈">퀴즈</button>
-        <button id="dailyBtn" class="daily-btn" title="오늘의 포켓몬">오늘의 포켓몬</button>
+        <div class="search-actions">
+          <button id="favBtn" class="fav-btn" title="즐겨찾기 보기">
+            <span class="fav-btn-star">&#9733;</span>
+            <span id="favCount" class="fav-count hidden">0</span>
+          </button>
+          <button id="quizBtn" class="quiz-btn" title="포켓몬 퀴즈">퀴즈</button>
+          <button id="dailyBtn" class="daily-btn" title="오늘의 포켓몬">오늘의 포켓몬</button>
+        </div>
       </div>
+      <div class="filters-wrapper">
       <div class="filter-group">
-        <div class="filter-label">지방</div>
+        <div class="filter-label" data-group="region">지방</div>
         <div class="filter-tags" id="regionTags">
           <span class="tag region-tag" data-region="1">관동</span>
           <span class="tag region-tag" data-region="2">성도</span>
@@ -39,7 +42,7 @@
         </div>
       </div>
       <div class="filter-group">
-        <div class="filter-label">타입</div>
+        <div class="filter-label" data-group="type">타입</div>
         <div class="filter-tags" id="typeTags">
           <span class="tag type-filter-tag" data-type="normal">노말</span>
           <span class="tag type-filter-tag" data-type="fire">불꽃</span>
@@ -62,7 +65,7 @@
         </div>
       </div>
       <div class="filter-group">
-        <div class="filter-label">색깔</div>
+        <div class="filter-label" data-group="color">색깔</div>
         <div class="filter-tags">
           <span class="tag color-filter-tag" data-color="red">빨강</span>
           <span class="tag color-filter-tag" data-color="blue">파랑</span>
@@ -77,7 +80,7 @@
         </div>
       </div>
       <div class="filter-group">
-        <div class="filter-label">분류</div>
+        <div class="filter-label" data-group="special">분류</div>
         <div class="filter-tags">
           <span class="tag special-filter-tag" data-special="legendary">전설</span>
           <span class="tag special-filter-tag" data-special="mythical">신화</span>
@@ -87,6 +90,7 @@
           <span class="tag special-filter-tag" data-special="baby">베이비</span>
         </div>
       </div>
+      </div><!-- /.filters-wrapper -->
       <div id="activeFilters" class="active-filters hidden"></div>
     </div>
 

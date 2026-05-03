@@ -1412,6 +1412,13 @@ function updateActiveFiltersUI() {
     el.innerHTML = '';
     el.classList.add('hidden');
   }
+  updateFilterGroupBadges();
+}
+
+function updateFilterGroupBadges() {
+  document.querySelectorAll('.filter-group').forEach(group => {
+    group.classList.toggle('has-active', !!group.querySelector('.tag-active'));
+  });
 }
 
 async function getRegionPokemonNames(regionId) {
@@ -2587,6 +2594,36 @@ document.getElementById('dailyBtn').addEventListener('click', async () => {
     if (pokemon) showModal(pokemon);
   } catch { /* ignore */ }
 });
+
+// 모바일 필터 드롭다운
+(function setupFilterDropdowns() {
+  const labels = document.querySelectorAll('.filter-label[data-group]');
+  labels.forEach(label => {
+    label.addEventListener('click', e => {
+      e.stopPropagation();
+      const group = label.closest('.filter-group');
+      const isOpen = group.classList.contains('filter-open');
+      document.querySelectorAll('.filter-group.filter-open').forEach(g => g.classList.remove('filter-open'));
+      if (!isOpen) group.classList.add('filter-open');
+    });
+  });
+
+  // 태그 선택 시 드롭다운 닫기
+  document.querySelector('.filters-wrapper')?.addEventListener('click', e => {
+    if (e.target.classList.contains('tag')) {
+      setTimeout(() => {
+        document.querySelectorAll('.filter-group.filter-open').forEach(g => g.classList.remove('filter-open'));
+      }, 120);
+    }
+  });
+
+  // 바깥 클릭 시 닫기
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.filter-group')) {
+      document.querySelectorAll('.filter-group.filter-open').forEach(g => g.classList.remove('filter-open'));
+    }
+  });
+})();
 
 document.getElementById('quizBtn').addEventListener('click', openQuiz);
 document.getElementById('quizClose').addEventListener('click', closeQuiz);
