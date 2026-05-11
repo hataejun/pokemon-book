@@ -1135,6 +1135,29 @@ const ULTRA_BEAST_POKEMON = [
   'poipole', 'naganadel', 'stakataka', 'blacephalon',
 ];
 
+// 전용 Z기술 데이터 (7세대 Sun/Moon, USUM)
+const ZMOVE_DATA = {
+  pikachu:     { name: '카타스트로피카',           en: 'Catastropika',              type: 'electric', power: 210,       crystal: '피카슘 Z',     desc: '우정의 힘으로 강력한 전기를 휘감고 적에게 돌진한다!' },
+  eevee:       { name: '익스트림 이볼부스트',       en: 'Extreme Evoboost',          type: 'normal',   power: '능력↑↑',  crystal: '이븀 Z',       desc: '진화형 동료들의 힘을 빌려 모든 능력이 2단계씩 상승한다!' },
+  snorlax:     { name: '통째로 으스러뜨리기',       en: 'Pulverizing Pancake',       type: 'normal',   power: 210,       crystal: '잠만보Z',      desc: '거대한 몸을 진심으로 던져 상대를 짓이긴다!' },
+  mew:         { name: '게네시스 슈퍼노바',         en: 'Genesis Supernova',         type: 'psychic',  power: 185,       crystal: '뮤Z',          desc: '뮤의 신비한 에너지가 초신성처럼 폭발해 필드를 사이코필드로 바꾼다!' },
+  decidueye:   { name: '섀도 애로우즈 스트라이크',   en: 'Sinister Arrow Raid',       type: 'ghost',    power: 180,       crystal: '모크나이퍼Z',  desc: '그림자 화살을 끝없이 쏘아 적을 꿰뚫는다!' },
+  incineroar:  { name: '발리어블 라리아트',         en: 'Malicious Moonsault',       type: 'dark',     power: 180,       crystal: '어흥염Z',      desc: '거대한 몸을 회전시켜 무자비하게 적을 짓누른다!' },
+  primarina:   { name: '심해의 디아바 오케스트라',   en: 'Oceanic Operetta',          type: 'water',    power: 195,       crystal: '누리레느Z',    desc: '아름다운 노래와 함께 거대한 물 풍선이 적을 휘감는다!' },
+  lycanroc:    { name: '단애의 검',                 en: 'Splintered Stormshards',    type: 'rock',     power: 190,       crystal: '루가루암Z',    desc: '날카로운 바위 가시들이 단애처럼 솟아올라 적을 베어버린다!' },
+  mimikyu:     { name: '이대로 영원히',             en: "Let's Snuggle Forever",     type: 'fairy',    power: 190,       crystal: '따라큐Z',      desc: '꼭 끌어안은 채 영원히 놓아주지 않는다!' },
+  'kommo-o':   { name: '클랑고러스 소울블레이즈',   en: 'Clangorous Soulblaze',      type: 'dragon',   power: 185,       crystal: '짜랑고우거Z',  desc: '비늘을 부딪쳐 영혼을 태우는 함성을 내지른다!' },
+  'tapu-koko': { name: '가디언 오브 알로라',         en: 'Guardian of Alola',         type: 'fairy',    power: '체력×¾',  crystal: '카푸Z',        desc: '알로라 수호신의 분노가 거대한 권능으로 폭발한다!' },
+  'tapu-lele': { name: '가디언 오브 알로라',         en: 'Guardian of Alola',         type: 'fairy',    power: '체력×¾',  crystal: '카푸Z',        desc: '알로라 수호신의 분노가 거대한 권능으로 폭발한다!' },
+  'tapu-bulu': { name: '가디언 오브 알로라',         en: 'Guardian of Alola',         type: 'fairy',    power: '체력×¾',  crystal: '카푸Z',        desc: '알로라 수호신의 분노가 거대한 권능으로 폭발한다!' },
+  'tapu-fini': { name: '가디언 오브 알로라',         en: 'Guardian of Alola',         type: 'fairy',    power: '체력×¾',  crystal: '카푸Z',        desc: '알로라 수호신의 분노가 거대한 권능으로 폭발한다!' },
+  solgaleo:    { name: '라이트닝 선라이즈 스매시',   en: 'Searing Sunraze Smash',     type: 'steel',    power: 200,       crystal: '솔가레오Z',    desc: '태양을 짊어진 야수의 일격이 모든 것을 꿰뚫는다!' },
+  lunala:      { name: '다크니스 문라이즈 메일스트롬', en: 'Menacing Moonraze Maelstrom', type: 'ghost',  power: 200,       crystal: '루나아라Z',    desc: '달의 어둠이 휘몰아쳐 모든 것을 휘감아 삼킨다!' },
+  necrozma:    { name: '빛이 다하는 하늘로',         en: 'Light That Burns the Sky',  type: 'psychic',  power: 200,       crystal: '울트라네크로Z', desc: '우주의 빛을 한데 모아 하늘 끝까지 꿰뚫어 쏘아낸다!' },
+  marshadow:   { name: '혼을 가르는 일곱별 격파',     en: 'Soul-Stealing 7-Star Strike', type: 'fighting', power: 195,    crystal: '마샤도Z',      desc: '7개의 별을 그리며 적의 영혼까지 꿰뚫는다!' },
+};
+const ZMOVE_POKEMON = Object.keys(ZMOVE_DATA);
+
 // 전설 포켓몬 (is_legendary)
 const LEGENDARY_POKEMON = [
   // 1세대
@@ -1368,7 +1391,7 @@ function updateActiveFiltersUI() {
     parts.push(`<span class="active-filter-chip type-chip">${TYPE_KOREAN[activeFilter.type]} <button data-clear="type">&times;</button></span>`);
   }
   if (activeFilter.special) {
-    const label = activeFilter.special === 'legendary' ? '전설' : activeFilter.special === 'mythical' ? '신화' : activeFilter.special === 'mega' ? '메가진화' : activeFilter.special === 'baby' ? '베이비' : activeFilter.special === 'gmax' ? '다이맥스' : '울트라비스트';
+    const label = activeFilter.special === 'legendary' ? '전설' : activeFilter.special === 'mythical' ? '신화' : activeFilter.special === 'mega' ? '메가진화' : activeFilter.special === 'baby' ? '베이비' : activeFilter.special === 'gmax' ? '다이맥스' : activeFilter.special === 'zmove' ? 'Z기술' : '울트라비스트';
     parts.push(`<span class="active-filter-chip special-chip">${label} <button data-clear="special">&times;</button></span>`);
   }
   if (activeFilter.color) {
@@ -1483,6 +1506,7 @@ async function applyFilters() {
       : activeFilter.special === 'mega' ? MEGA_POKEMON
       : activeFilter.special === 'baby' ? BABY_POKEMON
       : activeFilter.special === 'gmax' ? GMAX_POKEMON
+      : activeFilter.special === 'zmove' ? ZMOVE_POKEMON
       : ULTRA_BEAST_POKEMON;
       if (names) {
         names = new Set(specialNames.filter(n => names.has(n)));
@@ -1886,6 +1910,40 @@ function getTypeMatchups(pokemonTypes) {
   return groups;
 }
 
+function buildZMoveHtml(pokemonName) {
+  const z = ZMOVE_DATA[pokemonName];
+  if (!z) return '';
+  const typeKo = TYPE_KOREAN[z.type] || z.type;
+  return `
+    <div class="modal-zmove zmove-type-${z.type}">
+      <div class="zmove-glyph">Z</div>
+      <div class="zmove-header">
+        <span class="zmove-icon">⚡</span>
+        <div class="zmove-title">
+          <div class="zmove-label">전용 Z기술</div>
+          <div class="zmove-name">${z.name}</div>
+          <div class="zmove-en">${z.en}</div>
+        </div>
+      </div>
+      <div class="zmove-meta">
+        <div class="zmove-meta-item">
+          <span class="meta-label">타입</span>
+          <span class="meta-value type-pill bg-${z.type}">${typeKo}</span>
+        </div>
+        <div class="zmove-meta-item">
+          <span class="meta-label">위력</span>
+          <span class="meta-value">${z.power}</span>
+        </div>
+        <div class="zmove-meta-item">
+          <span class="meta-label">Z크리스탈</span>
+          <span class="meta-value">${z.crystal}</span>
+        </div>
+      </div>
+      <div class="zmove-desc">${z.desc}</div>
+    </div>
+  `;
+}
+
 function buildMatchupHtml(pokemonTypes) {
   const matchups = getTypeMatchups(pokemonTypes);
   const rows = [
@@ -1970,6 +2028,7 @@ function showModal(pokemon) {
         ${MEGA_POKEMON.includes(pokemon.name) ? '<div class="modal-special-tag tag-mega">메가진화 가능</div>' : ''}
         ${GMAX_POKEMON.includes(pokemon.name) ? '<div class="modal-special-tag tag-gmax">거다이맥스 가능</div>' : ''}
       </div>
+      ${buildZMoveHtml(pokemon.name)}
       <div class="modal-info-grid">
         <div class="modal-info-item">
           <div class="label">도감번호</div>

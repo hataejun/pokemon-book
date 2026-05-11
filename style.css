@@ -272,6 +272,7 @@ header h1 {
 .special-filter-tag[data-special="mega"]       { background: linear-gradient(135deg, #b03060, #ff6eb4); color: #fff; font-weight: 700; }
 .special-filter-tag[data-special="gmax"]       { background: linear-gradient(135deg, #1565c0, #42a5f5); color: #fff; font-weight: 700; }
 .special-filter-tag[data-special="baby"]       { background: linear-gradient(135deg, #7b52ab, #d4a8ff); color: #fff; font-weight: 700; }
+.special-filter-tag[data-special="zmove"]      { background: linear-gradient(135deg, #d84315, #ffb300); color: #1a1a1a; font-weight: 700; }
 
 /* Type filter tags */
 .type-filter-tag[data-type="normal"]   { background: #a8a77a; }
@@ -714,6 +715,153 @@ header h1 {
 .tag-baby {
   background: linear-gradient(135deg, #7b52ab, #d4a8ff);
   color: #fff;
+}
+
+.tag-zmove {
+  background: linear-gradient(135deg, #d84315, #ffb300);
+  color: #1a1a1a;
+}
+
+/* ─── 전용 Z기술 카드 ─── */
+.modal-zmove {
+  position: relative;
+  margin: 1rem 0;
+  padding: 1.1rem 1.2rem;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255,217,61,0.18), transparent 60%),
+    linear-gradient(135deg, rgba(15,15,30,0.95), rgba(40,20,5,0.95));
+  border: 2px solid #ffd93d;
+  box-shadow:
+    0 0 24px rgba(255,217,61,0.35),
+    inset 0 0 24px rgba(255,170,40,0.12);
+  overflow: hidden;
+  animation: zmove-glow 2.6s ease-in-out infinite;
+}
+
+@keyframes zmove-glow {
+  0%, 100% { box-shadow: 0 0 24px rgba(255,217,61,0.35), inset 0 0 24px rgba(255,170,40,0.12); }
+  50%      { box-shadow: 0 0 36px rgba(255,217,61,0.6),  inset 0 0 32px rgba(255,170,40,0.22); }
+}
+
+.zmove-glyph {
+  position: absolute;
+  top: -28px;
+  right: -14px;
+  font-size: 9rem;
+  font-weight: 900;
+  font-style: italic;
+  color: rgba(255,217,61,0.14);
+  letter-spacing: -10px;
+  line-height: 1;
+  transform: skewX(-14deg);
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 0 30px rgba(255,217,61,0.4);
+}
+
+.zmove-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+  position: relative;
+  z-index: 1;
+}
+
+.zmove-icon {
+  font-size: 1.9rem;
+  filter: drop-shadow(0 0 6px #ffd93d);
+}
+
+.zmove-title { display: flex; flex-direction: column; gap: 0.15rem; }
+
+.zmove-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: #ffd93d;
+  text-transform: uppercase;
+}
+
+.zmove-name {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255,217,61,0.5);
+  line-height: 1.2;
+}
+
+.zmove-en {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.55);
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.zmove-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.8rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.zmove-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.45rem 0.75rem;
+  background: rgba(255,255,255,0.06);
+  border-radius: 8px;
+  border: 1px solid rgba(255,217,61,0.22);
+  min-width: 0;
+}
+
+.zmove-meta-item .meta-label {
+  font-size: 0.62rem;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.zmove-meta-item .meta-value {
+  font-size: 0.95rem;
+  color: #fff;
+  font-weight: 700;
+}
+
+.zmove-meta-item .type-pill {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+}
+
+.zmove-desc {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.88);
+  line-height: 1.55;
+  font-style: italic;
+  border-top: 1px dashed rgba(255,217,61,0.3);
+  padding-top: 0.7rem;
+  margin-top: 0.4rem;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 600px) {
+  .modal-zmove { padding: 0.9rem; }
+  .zmove-glyph { font-size: 6rem; top: -12px; right: -8px; }
+  .zmove-name { font-size: 1.1rem; }
+  .zmove-icon { font-size: 1.5rem; }
+  .zmove-meta { gap: 0.45rem; }
+  .zmove-meta-item { padding: 0.35rem 0.6rem; }
+  .zmove-desc { font-size: 0.85rem; }
 }
 
 .modal-badges {
